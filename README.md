@@ -212,10 +212,27 @@ So $`T^{*}_{2,1}=0`$. For $`M=3`$, split the cells by the parity of $`i+j`$. Two
 
 These checks support the proofs and do not replace them.
 
+## Formal verification
+
+The file [`lean/ConstantStress.lean`](lean/ConstantStress.lean) contains proofs of the main results that the proof checker Lean 4 (version 4.37.1, with Mathlib) accepts. It has no `sorry`, and it uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| Result | Name in the file |
+|---|---|
+| Theorem 1, one recurrence for all widths if and only if $`M<2s`$ | `cutoff`, and `cutoff_complex` for complex coefficients |
+| Theorem 1 for tilted arrays, with the exceptions $`(2,1)`$ and $`(3,1)`$ | `cutoff_tilted` |
+| Theorem 2, the formula | `T_formula` |
+| Theorem 3, the recurrence $`\chi_{M,s}`$ holds for every width | `chi_recurrence` |
+| The recurrence of order 16 for A234227 | `chi_A234227` |
+| The lengths 16, 14, 18, 29, 30 and 6 found by Hardin | `hardin_orders` |
+
+Not formalised: the statement in Theorem 3 that $`\chi_{M,s}`$ is the *shortest* recurrence, which rests on the proof above, and the upper bound for $`T(n,k)`$ in Theorem 1.
+
+To check it yourself, install [Lean](https://lean-lang.org) and run `lake exe cache get && lake build` in the folder `lean`.
+
 ## Open
 
 For $`3s/2\le M<2s`$ Theorem 1 gives one recurrence for all widths, but blocks with $`D=\pm3s`$ have to be excluded and the simple formula of Theorem 2 fails. An explicit description of the roots there, and for the tilted version, would complete the picture.
 
 ## Status
 
-The proofs have been checked by the program described above, but they have not yet been reviewed by a mathematician.
+The main results are checked by Lean as described above. The note has not yet been reviewed by a mathematician.
